@@ -1,0 +1,15 @@
+{
+  "name": "resthetic-home-decor",
+  "version": "1.0.0",
+  "description": "Resthetic Home Decor — marketing site (Home, About, Contact)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}
