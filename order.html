@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Place an Order — Resthetic Home Decor</title>
+<meta name="description" content="Order your Resthetic Home Decor pieces, with delivery calculated from Munsieville, Krugersdorp.">
+<link rel="icon" href="images/resthetic-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Jost:wght@300;400;500&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a href="index.html" class="brand">
+      <img src="images/resthetic-logo.png" alt="Resthetic Home Decor emblem">
+      <span class="brand-text">
+        <span class="name">Resthetic</span>
+        <span class="sub">Home Decor</span>
+      </span>
+    </a>
+    <nav class="main-nav" id="main-nav">
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="products.html">Shop</a></li>
+        <li><a href="finds.html">Finds</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+    <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="main-nav">
+      <span></span>
+    </button>
+  </div>
+</header>
+
+<main>
+
+  <section class="about-hero">
+    <div class="wrap">
+      <p class="eyebrow">Place an order</p>
+      <h1>Bring it<br>home.</h1>
+      <p class="script">Now this is home.</p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top: 0;">
+    <div class="wrap">
+
+      <div class="order-layout">
+
+        <div class="reveal">
+          <div class="order-product">
+            <div class="thumb">
+              <img id="order-thumb-img" src="images/products/dining-mats.jpg" alt="Brown and blue wooden dining table mats, set of six">
+            </div>
+            <div class="details">
+              <span class="product-cat" id="order-product-cat">Dining</span>
+              <h4 id="order-product-name">Brown &amp; Blue Wooden Dining Table Mats</h4>
+              <p id="order-product-unit">R150.00 per set of six, excl. delivery</p>
+            </div>
+          </div>
+
+          <form id="order-form" novalidate>
+
+            <div class="field">
+              <label for="product-select">Item</label>
+              <select id="product-select" name="product" style="width:100%; border:none; border-bottom:1px solid var(--brass-soft); background:transparent; padding:0.7rem 0.2rem; font-family: var(--font-sans); font-size:0.98rem; color: var(--teal-ink);">
+                <option value="dining-mats">Brown &amp; Blue Wooden Dining Table Mats — R150 / set of six</option>
+                <option value="wine-opener-set">Black Electric Wine Opener Set — R200 / set</option>
+                <option value="salad-spinner">3.5L Cream Salad Spinner — R175 each</option>
+                <option value="stoneware-dish-tray">4pc Stoneware Dish Set with Bamboo Tray — R100 each</option>
+                <option value="wire-fruit-basket">Black Wire Fruit Basket — R150 each</option>
+                <option value="photo-frames">15 x 20cm Photo Frame — R49.99 each</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="qty">Quantity</label>
+              <div class="qty-control">
+                <button type="button" id="qty-minus" aria-label="Decrease quantity">&minus;</button>
+                <input type="number" id="qty" name="qty" value="1" min="1" inputmode="numeric">
+                <button type="button" id="qty-plus" aria-label="Increase quantity">&plus;</button>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="delivery-zone">Delivery area (relative to Munsieville, Krugersdorp)</label>
+              <select id="delivery-zone" name="delivery-zone" style="width:100%; border:none; border-bottom:1px solid var(--brass-soft); background:transparent; padding:0.7rem 0.2rem; font-family: var(--font-sans); font-size:0.98rem; color: var(--teal-ink);">
+                <option value="zone1">Mogale City area (Krugersdorp, Munsieville, Kagiso) — Collection / local drop-off</option>
+                <option value="zone2">Greater Johannesburg (Roodepoort, Randburg, Soweto, Sandton)</option>
+                <option value="zone3">Rest of Gauteng (Pretoria, Ekurhuleni, Midrand, Vaal)</option>
+                <option value="zone4">Rest of South Africa (national courier)</option>
+              </select>
+              <p class="zone-note" id="zone-note"></p>
+            </div>
+
+            <div class="field">
+              <label for="order-name">Full name</label>
+              <input type="text" id="order-name" name="name" required autocomplete="name">
+            </div>
+            <div class="field">
+              <label for="order-email">Email address</label>
+              <input type="email" id="order-email" name="email" required autocomplete="email">
+            </div>
+            <div class="field">
+              <label for="order-phone">Phone number</label>
+              <input type="tel" id="order-phone" name="phone" required autocomplete="tel">
+            </div>
+            <div class="field">
+              <label for="order-address">Delivery address</label>
+              <textarea id="order-address" name="address" required placeholder="Street, suburb, city, postal code"></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Proceed to payment</button>
+            <p class="form-note">You'll be redirected to PayFast to complete payment securely by card, EFT, or other supported methods. Nothing is charged until you finish payment on PayFast's site.</p>
+            <div class="form-error" id="order-error" role="alert" style="display:none; margin-top: var(--space-2); padding: var(--space-2); border: 1px solid rgba(176,60,60,0.4); background: rgba(176,60,60,0.06); color: #7a3030; font-size: 0.88rem; border-radius: 4px;"></div>
+          </form>
+        </div>
+
+        <div class="reveal">
+          <div class="order-summary">
+            <h3>Order summary</h3>
+            <div class="summary-row">
+              <span>Subtotal</span>
+              <span id="summary-subtotal">R150.00</span>
+            </div>
+            <div class="summary-row">
+              <span>Delivery</span>
+              <span id="summary-delivery">Free</span>
+            </div>
+            <div class="summary-row total">
+              <span>Total</span>
+              <span id="summary-total">R150.00</span>
+            </div>
+            <div class="payment-note">
+              <strong>Payment:</strong> Secure card and EFT payment via PayFast. You'll be redirected to complete payment, then brought back once it's done.
+            </div>
+            <p class="form-note" style="margin-top: var(--space-2);">
+              Delivery pricing above is an estimate based on published 2026 South African courier rate cards for a small, light parcel from Munsieville, Krugersdorp. Actual courier costs will be confirmed once a courier account is set up.
+            </p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer" id="site-footer"></footer>
+
+<script src="js/main.js"></script>
+<script src="js/order.js"></script>
+<script src="js/footer.js"></script>
+</body>
+</html>

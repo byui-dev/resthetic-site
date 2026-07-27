@@ -8,3 +8,13 @@ services:
     envVars:
       - key: NODE_VERSION
         value: 18.20.0
+      - key: PAYFAST_MERCHANT_ID
+        sync: false
+      - key: PAYFAST_MERCHANT_KEY
+        sync: false
+      - key: PAYFAST_PASSPHRASE
+        sync: false
+      - key: PAYFAST_MODE
+        value: sandbox
+      - key: SITE_URL
+        sync: false

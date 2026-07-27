@@ -17,6 +17,8 @@
           <h5>Explore</h5>
           <ul>
             <li><a href="index.html">Home</a></li>
+            <li><a href="products.html">Shop</a></li>
+            <li><a href="finds.html">Finds</a></li>
             <li><a href="about.html">About</a></li>
             <li><a href="contact.html">Contact</a></li>
           </ul>
@@ -31,7 +33,7 @@
       </div>
       <div class="footer-bottom">
         <span>&copy; <span id="current-year"></span> Resthetic Home Decor. All rights reserved.</span>
-        <span>Made with care in South Africa</span>
+        <span><a href="https://wa.me/27672832856" target="_blank" rel="noopener noreferrer" class="credit-link">Powered by Obakeng_Creations</a></span>
       </div>
     </div>
   `;

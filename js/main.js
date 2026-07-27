@@ -50,6 +50,23 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  /* Product catalog filtering */
+  const filterBtns = document.querySelectorAll('.filter-btn');
+  const productCards = document.querySelectorAll('.product-card');
+  if (filterBtns.length && productCards.length) {
+    filterBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        const category = btn.dataset.filter;
+        productCards.forEach((card) => {
+          const match = category === 'all' || card.dataset.category === category;
+          card.style.display = match ? '' : 'none';
+        });
+      });
+    });
+  }
+
   /* Footer year */
   const yearEl = document.querySelector('#current-year');
   if (yearEl) yearEl.textContent = new Date().getFullYear();

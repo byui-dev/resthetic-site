@@ -1,0 +1,71 @@
+{
+  "products": {
+    "dining-mats": {
+      "name": "Brown & Blue Wooden Dining Table Mats",
+      "category": "Kitchen",
+      "price": 150,
+      "unitLabel": "per set of six",
+      "image": "images/products/dining-mats.jpg",
+      "alt": "Brown and blue wooden dining table mats, set of six"
+    },
+    "wine-opener-set": {
+      "name": "Black Electric Wine Opener Set",
+      "category": "Kitchen",
+      "price": 200,
+      "unitLabel": "per set (opener, foil cutter, stopper, aerator)",
+      "image": "images/products/wine-opener-set.jpg",
+      "alt": "Black electric wine opener set with foil cutter, wine stopper and aerator"
+    },
+    "salad-spinner": {
+      "name": "3.5L Cream Salad Spinner",
+      "category": "Kitchen",
+      "price": 175,
+      "unitLabel": "each",
+      "image": "images/products/salad-spinner.jpg",
+      "alt": "3.5 litre cream salad spinner for washing and drying greens"
+    },
+    "stoneware-dish-tray": {
+      "name": "4pc Stoneware Dish Set with Bamboo Tray",
+      "category": "Kitchen",
+      "price": 100,
+      "unitLabel": "each",
+      "image": "images/products/stoneware-dish-tray.jpg",
+      "alt": "Set of four black stoneware dishes on a bamboo tray, for finger foods, starters, desserts, dips and sauces"
+    },
+    "wire-fruit-basket": {
+      "name": "Black Wire Fruit Basket",
+      "category": "Kitchen",
+      "price": 150,
+      "unitLabel": "each",
+      "image": "images/products/wire-fruit-basket.jpg",
+      "alt": "Round black wire fruit basket, great for kitchen display"
+    },
+    "photo-frames": {
+      "name": "15 x 20cm Photo Frame",
+      "category": "Accents",
+      "price": 49.99,
+      "unitLabel": "each",
+      "image": "images/products/photo-frames.jpg",
+      "alt": "15 by 20 centimetre photo frame, convenient for displaying family memories"
+    }
+  },
+  "deliveryZones": {
+    "zone1": {
+      "label": "Mogale City area (Krugersdorp, Munsieville, Kagiso) — Collection / local drop-off",
+      "price": 0,
+      "note": "Free local hand-delivery or arrange collection."
+    },
+    "zone2": {
+      "label": "Greater Johannesburg (Roodepoort, Randburg, Soweto, Sandton, Randfontein)",
+      "price": 70
+    },
+    "zone3": {
+      "label": "Rest of Gauteng (Pretoria/Tshwane, Ekurhuleni, Midrand, Vaal Triangle)",
+      "price": 100
+    },
+    "zone4": {
+      "label": "Rest of South Africa (national courier, 2-4 working days)",
+      "price": 140
+    }
+  }
+}
