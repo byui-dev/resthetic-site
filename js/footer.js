@@ -1,6 +1,6 @@
 // Injects the shared site footer into #site-footer on every page.
 (function () {
-  const target = document.getElementById("site-footer");
+  const target = document.getElementById('site-footer');
   if (!target) return;
 
   target.innerHTML = `
@@ -27,7 +27,7 @@
           <h5>Get in touch</h5>
           <ul>
             <li><a href="contact.html">Contact form</a></li>
-            <li><span style="opacity:.7;">hello@resthetic.co.za • 0833884426</span></li>
+            <li><span style="opacity:.7; font-style:italic;">Address &amp; phone coming soon</span></li>
           </ul>
         </div>
       </div>

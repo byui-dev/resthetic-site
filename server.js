@@ -10,7 +10,6 @@ const crypto = require('crypto');
 const fs = require('fs');
 
 const payfast = require('./lib/payfast');
-const mailer = require('./lib/mailer');
 const catalog = require('./data/catalog.json');
 
 const app = express();
@@ -199,40 +198,6 @@ function recordPaidOrder(received, product, zone, qty) {
   // TODO: send yourself a notification email here, e.g.:
   // await sendOrderEmail(order);
 }
-
-/**
- * Contact form submission. Sends an email via Resend to CONTACT_TO_EMAIL.
- * `company` is a honeypot field — it's hidden from real visitors via CSS,
- * so anything that fills it in is almost certainly a bot. We respond as
- * if it succeeded (so the bot doesn't learn anything useful) but skip
- * actually sending the email.
- */
-app.post('/api/contact', async (req, res) => {
-  try {
-    const { name, email, phone, message, company } = req.body || {};
-
-    if (company) {
-      return res.json({ ok: true });
-    }
-
-    if (!name || !email || !message) {
-      return res.status(400).json({ error: 'Please fill in your name, email, and message.' });
-    }
-
-    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailPattern.test(email)) {
-      return res.status(400).json({ error: 'Please enter a valid email address.' });
-    }
-
-    await mailer.sendContactEmail({ name, email, phone, message });
-    res.json({ ok: true });
-  } catch (err) {
-    console.error('contact form error:', err.message);
-    res.status(500).json({
-      error: 'Could not send your message right now. Please try again, or reach out via WhatsApp instead.',
-    });
-  }
-});
 
 app.get('*', (req, res) => {
   res.sendFile(path.join(__dirname, 'index.html'));
