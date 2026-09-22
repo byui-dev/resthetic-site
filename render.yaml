@@ -18,3 +18,9 @@ services:
         value: sandbox
       - key: SITE_URL
         sync: false
+      - key: RESEND_API_KEY
+        sync: false
+      - key: CONTACT_TO_EMAIL
+        sync: false
+      - key: CONTACT_FROM_EMAIL
+        sync: false

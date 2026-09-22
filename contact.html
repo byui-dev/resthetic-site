@@ -1,136 +1,280 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Contact — Resthetic Home Decor</title>
-<meta name="description" content="Get in touch with Resthetic Home Decor.">
-<link rel="icon" href="images/resthetic-logo.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Jost:wght@300;400;500&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css">
-</head>
-<body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contact — Resthetic Home Decor</title>
+    <meta
+      name="description"
+      content="Get in touch with Resthetic Home Decor."
+    />
+    <link rel="icon" href="images/resthetic-logo.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Jost:wght@300;400;500&family=Mrs+Saint+Delafield&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap">
+        <a href="index.html" class="brand">
+          <img
+            src="images/resthetic-logo.png"
+            alt="Resthetic Home Decor emblem"
+          />
+          <span class="brand-text">
+            <span class="name">Resthetic</span>
+            <span class="sub">Home Decor</span>
+          </span>
+        </a>
+        <nav class="main-nav" id="main-nav">
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="products.html">Shop</a></li>
+            <li><a href="finds.html">Finds</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html" aria-current="page">Contact</a></li>
+          </ul>
+        </nav>
+        <button
+          class="nav-toggle"
+          aria-label="Toggle navigation"
+          aria-expanded="false"
+          aria-controls="main-nav"
+        >
+          <span></span>
+        </button>
+      </div>
+    </header>
 
-<header class="site-header">
-  <div class="wrap">
-    <a href="index.html" class="brand">
-      <img src="images/resthetic-logo.png" alt="Resthetic Home Decor emblem">
-      <span class="brand-text">
-        <span class="name">Resthetic</span>
-        <span class="sub">Home Decor</span>
-      </span>
-    </a>
-    <nav class="main-nav" id="main-nav">
-      <ul>
-        <li><a href="index.html">Home</a></li>
-        <li><a href="products.html">Shop</a></li>
-        <li><a href="finds.html">Finds</a></li>
-        <li><a href="about.html">About</a></li>
-        <li><a href="contact.html" aria-current="page">Contact</a></li>
-      </ul>
-    </nav>
-    <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="main-nav">
-      <span></span>
-    </button>
-  </div>
-</header>
-
-<main>
-
-  <section class="about-hero">
-    <div class="wrap">
-      <p class="eyebrow">Get in touch</p>
-      <h1>Let's shape<br>your space.</h1>
-      <p class="script">Now this is home.</p>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="wrap">
-      <div class="contact-grid">
-
-        <div class="reveal">
-          <form id="contact-form" novalidate>
-            <div class="field">
-              <label for="name">Full name</label>
-              <input type="text" id="name" name="name" required autocomplete="name">
-            </div>
-            <div class="field">
-              <label for="email">Email address</label>
-              <input type="email" id="email" name="email" required autocomplete="email">
-            </div>
-            <div class="field">
-              <label for="phone">Phone number <span style="opacity:.6;">(optional)</span></label>
-              <input type="tel" id="phone" name="phone" autocomplete="tel">
-            </div>
-            <div class="field">
-              <label for="message">Tell us about your space</label>
-              <textarea id="message" name="message" required></textarea>
-            </div>
-            <button type="submit" class="btn btn-primary">Send message</button>
-            <p class="form-note">This form isn't connected to an inbox yet — wire it up to your email service or a backend endpoint before going live.</p>
-            <div class="form-success">Thank you — your message has been noted. We'll be in touch soon.</div>
-          </form>
+    <main>
+      <section class="about-hero">
+        <div class="wrap">
+          <p class="eyebrow">Get in touch</p>
+          <h1>Let's shape<br />your space.</h1>
+          <p class="script">Now this is home.</p>
         </div>
+      </section>
 
-        <div class="reveal">
-          <div class="info-card">
-            <h3>Reach us directly</h3>
-            <div class="info-row">
-              <span class="label">Email</span>
-              <span class="value pending">Coming soon</span>
+      <section class="section">
+        <div class="wrap">
+          <div class="contact-grid">
+            <div class="reveal">
+              <form id="contact-form" novalidate>
+                <div class="field">
+                  <label for="name">Full name</label>
+                  <input
+                    type="text"
+                    id="name"
+                    name="name"
+                    required
+                    autocomplete="name"
+                  />
+                </div>
+                <div class="field">
+                  <label for="email">Email address</label>
+                  <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    required
+                    autocomplete="email"
+                  />
+                </div>
+                <div class="field">
+                  <label for="phone"
+                    >Phone number
+                    <span style="opacity: 0.6">(optional)</span></label
+                  >
+                  <input
+                    type="tel"
+                    id="phone"
+                    name="phone"
+                    autocomplete="tel"
+                  />
+                </div>
+                <div class="field">
+                  <label for="message">Tell us about your space</label>
+                  <textarea id="message" name="message" required></textarea>
+                </div>
+                <!-- Honeypot: hidden from real visitors, left blank by them.
+                 Bots often fill in every field they find, so anything
+                 submitted here gets silently dropped server-side. -->
+                <div
+                  style="position: absolute; left: -9999px; top: -9999px"
+                  aria-hidden="true"
+                >
+                  <label for="company">Leave this field blank</label>
+                  <input
+                    type="text"
+                    id="company"
+                    name="company"
+                    tabindex="-1"
+                    autocomplete="off"
+                  />
+                </div>
+                <button type="submit" class="btn btn-primary">
+                  Send message
+                </button>
+                <div
+                  class="form-error"
+                  id="contact-error"
+                  role="alert"
+                  style="
+                    display: none;
+                    margin-top: var(--space-2);
+                    padding: var(--space-2);
+                    border: 1px solid rgba(176, 60, 60, 0.4);
+                    background: rgba(176, 60, 60, 0.06);
+                    color: #7a3030;
+                    font-size: 0.88rem;
+                    border-radius: 4px;
+                  "
+                ></div>
+                <div class="form-success">
+                  Thank you — your message has been sent. We'll be in touch
+                  soon.
+                </div>
+              </form>
+
+              <div class="whatsapp-cta reveal">
+                <a
+                  href="https://wa.me/27833884426"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="whatsapp-link"
+                >
+                  <span class="whatsapp-icon" aria-hidden="true">
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.7"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path
+                        d="M7 18l-3.5 1L4.5 15.6A7.5 7.5 0 1 1 10.2 19c-1.1 0-2.2-.27-3.2-.79z"
+                      />
+                      <path
+                        d="M9.2 10.3c.2.6.6 1.5 1.4 2.3.8.8 1.7 1.2 2.3 1.4.3.1.6-.05.7-.3l.4-.8c.1-.3.4-.4.7-.3l1.3.5c.3.1.4.4.3.7-.2.6-.7 1.6-1.8 1.8-1.6.3-3.6-.6-4.9-1.9-1.3-1.3-2.2-3.3-1.9-4.9.2-1.1 1.2-1.6 1.8-1.8.3-.1.6.05.7.3l.5 1.3c.1.3 0 .6-.3.7l-.8.4c-.25.1-.4.4-.3.7z"
+                      />
+                    </svg>
+                  </span>
+                  <span>Prefer WhatsApp? Message us directly</span>
+                </a>
+              </div>
             </div>
-            <div class="info-row">
-              <span class="label">Phone</span>
-              <span class="value pending">Coming soon</span>
-            </div>
-            <div class="info-row">
-              <span class="label">Studio</span>
-              <span class="value pending">Address to be confirmed</span>
-            </div>
-            <div class="info-row">
-              <span class="label">Hours</span>
-              <span class="value pending">To be confirmed</span>
-            </div>
-            <div class="social-links" aria-label="Social media links">
-              <a href="#" aria-label="Instagram">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="0.6" fill="currentColor" stroke="none"/></svg>
-              </a>
-              <a href="#" aria-label="Facebook">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M14 9h3V6h-3c-1.7 0-3 1.3-3 3v2H8v3h3v6h3v-6h3l1-3h-4V9c0-.6.4-1 1-1z"/></svg>
-              </a>
-              <a href="#" aria-label="Pinterest">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M9.5 17c1-3 1.3-5 1.3-6.3a2.2 2.2 0 0 1 4.3-.7c.3 1.3-.5 3-1.9 3-1 0-1.6-.7-1.4-1.7"/></svg>
-              </a>
+
+            <div class="reveal">
+              <div class="info-card">
+                <h3>Reach us directly</h3>
+                <div class="info-row">
+                  <span class="label">Email</span>
+                  <span class="value">hello@resthetic.co.za</span>
+                </div>
+                <div class="info-row">
+                  <span class="label">Phone</span>
+                  <span class="value">0833884426</span>
+                </div>
+                <div class="info-row">
+                  <span class="label">Studio</span>
+                  <span class="value"
+                    >1787 Mogoai Cres, Munsieville, Krugersdorp, 1775, South
+                    Africa</span
+                  >
+                </div>
+                <div class="info-row">
+                  <span class="label">Hours</span>
+                  <span class="value">9:00 - 17:00 Monday - Friday</span>
+                </div>
+                <div class="social-links" aria-label="Social media links">
+                  <a href="#" aria-label="Instagram">
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.6"
+                    >
+                      <rect x="3" y="3" width="18" height="18" rx="5" />
+                      <circle cx="12" cy="12" r="4" />
+                      <circle
+                        cx="17.2"
+                        cy="6.8"
+                        r="0.6"
+                        fill="currentColor"
+                        stroke="none"
+                      />
+                    </svg>
+                  </a>
+                  <a href="#" aria-label="Facebook">
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.6"
+                    >
+                      <path
+                        d="M14 9h3V6h-3c-1.7 0-3 1.3-3 3v2H8v3h3v6h3v-6h3l1-3h-4V9c0-.6.4-1 1-1z"
+                      />
+                    </svg>
+                  </a>
+                  <a href="#" aria-label="Pinterest">
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.6"
+                    >
+                      <circle cx="12" cy="12" r="9" />
+                      <path
+                        d="M9.5 17c1-3 1.3-5 1.3-6.3a2.2 2.2 0 0 1 4.3-.7c.3 1.3-.5 3-1.9 3-1 0-1.6-.7-1.4-1.7"
+                      />
+                    </svg>
+                  </a>
+                </div>
+              </div>
             </div>
           </div>
         </div>
+      </section>
 
-      </div>
-    </div>
-  </section>
+      <section class="section section-alt">
+        <div class="wrap">
+          <div class="section-head reveal">
+            <p class="eyebrow">Find us</p>
+            <h2>Studio location</h2>
+            <p>
+              A map and studio address will appear here once our location is
+              confirmed.
+            </p>
+          </div>
+          <div
+            class="showcase-item reveal"
+            style="max-width: 720px; margin: 0 auto; aspect-ratio: 16/7"
+          >
+            <svg
+              class="placeholder-mark"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.3"
+            >
+              <path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11Z" />
+              <circle cx="12" cy="10" r="2.5" />
+            </svg>
+            <span class="placeholder-label">Map coming soon</span>
+          </div>
+        </div>
+      </section>
+    </main>
 
-  <section class="section section-alt">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <p class="eyebrow">Find us</p>
-        <h2>Studio location</h2>
-        <p>A map and studio address will appear here once our location is confirmed.</p>
-      </div>
-      <div class="showcase-item reveal" style="max-width: 720px; margin: 0 auto; aspect-ratio: 16/7;">
-        <svg class="placeholder-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>
-        <span class="placeholder-label">Map coming soon</span>
-      </div>
-    </div>
-  </section>
+    <footer class="site-footer" id="site-footer"></footer>
 
-</main>
-
-<footer class="site-footer" id="site-footer"></footer>
-
-<script src="js/main.js"></script>
-<script src="js/footer.js"></script>
-</body>
+    <script src="js/main.js"></script>
+    <script src="js/footer.js"></script>
+  </body>
 </html>
