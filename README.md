@@ -21,6 +21,7 @@ resthetic-site/
 ├── js/footer.js          Shared footer, injected on every page
 ├── data/catalog.json      Shared product + delivery zone data (client & server)
 ├── lib/payfast.js         PayFast signature generation + payment field builder
+├── lib/mailer.js          Resend email helper for the contact form
 ├── images/
 │   ├── resthetic-logo.png
 │   └── products/          Product photography
@@ -61,15 +62,8 @@ works over a plain `file://` page.)
   (`js/footer.js`). Replace those once the business owner confirms them.
 - **Social links** — the Instagram / Facebook / Pinterest icons in
   `contact.html` currently point to `#`. Swap in real URLs.
-- **Contact form** — the form in `contact.html` currently just shows a
-  "message received" confirmation in the browser; it isn't wired to an
-  inbox. Easiest options:
-  - A form service like [Formspree](https://formspree.io) or
-    [Getform](https://getform.io) — just change the `<form>` tag's `action`
-    and `method`.
-  - Or add a small `/api/contact` route to `server.js` that emails you
-    (e.g. via [Resend](https://resend.com) or Nodemailer) and have the form
-    `POST` there instead of being intercepted by `js/main.js`.
+- **Contact form** — live: submissions email you via Resend (see the
+  "Contact form email (Resend)" section below for setup and how it works).
 - **Category structure** — the Shop page (`products.html`) is organized
   around five categories: **Kitchen, Living Room, Bedroom, Bathroom,
   Accents**. Filter tabs only appear for categories that currently have
@@ -113,6 +107,64 @@ works over a plain `file://` page.)
   `order.html?product=wine-opener-set`).
 - **Map embed** — once the studio address is confirmed, swap the "Map
   coming soon" panel in `contact.html` for a Google Maps iframe embed.
+
+## Contact form email (Resend)
+
+The contact form on `contact.html` sends real emails via
+[Resend](https://resend.com) — no form service, no manual checking of a
+spreadsheet. Here's how it works and what's needed to finish turning it on.
+
+### How it works
+
+1. The customer fills in the form and clicks **Send message**.
+2. The browser sends the fields to `POST /api/contact` on the server.
+3. The server checks a hidden **honeypot** field first — a form field real
+   visitors never see (it's positioned off-screen with CSS and skipped in
+   tab order), but bots that auto-fill every field they find often trip
+   it. If it's filled in, the server pretends the message sent
+   successfully but silently drops it — no email, no error, so the bot
+   doesn't learn anything useful.
+4. The server validates that name, email, and message are present and
+   that the email looks like a real address.
+5. It calls `lib/mailer.js`, which sends the message via Resend's API to
+   whatever address is set in `CONTACT_TO_EMAIL`.
+6. The page shows a real success message only once the server confirms
+   the email actually sent — not just because the browser submitted the
+   form.
+
+### Environment variables
+
+Add these to `.env` (already present as blank placeholders) and to
+Render's Environment tab once deployed:
+
+| Variable | What it is |
+|---|---|
+| `RESEND_API_KEY` | From your Resend account, after signing up at resend.com (free tier is plenty for a contact form) |
+| `CONTACT_TO_EMAIL` | The address messages should be delivered to |
+| `CONTACT_FROM_EMAIL` | Optional — leave blank for now (see note below) |
+
+### About the "from" address
+
+Resend requires the address email is sent *from* to be on a domain you've
+verified with them — you can't just send from any address. Since
+Resthetic doesn't have its own domain yet, `lib/mailer.js` falls back to
+Resend's own `onboarding@resend.dev` sender, which works immediately with
+no setup. Once you buy a domain and verify it in Resend's dashboard, set
+`CONTACT_FROM_EMAIL` to something like
+`Resthetic Home Decor <hello@resthetichomedecor.co.za>` for a more
+professional sender address — no other code changes needed.
+
+Either way, replying directly to a notification email goes straight back
+to the customer who submitted the form (via the `reply_to` field), not to
+Resend or to the from-address.
+
+### Testing
+
+With `RESEND_API_KEY` / `CONTACT_TO_EMAIL` unset, submitting the form
+fails immediately with a clear error rather than hanging — useful for
+confirming the wiring before you've signed up for Resend. Once both are
+set, submit the form for real and check the destination inbox (and its
+spam folder, the first few times).
 
 ## PayFast payment integration
 

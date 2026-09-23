@@ -27,7 +27,9 @@
           <h5>Get in touch</h5>
           <ul>
             <li><a href="contact.html">Contact form</a></li>
-            <li><span style="opacity:.7; font-style:italic;">Address &amp; phone coming soon</span></li>
+            <li><a href="mailto:hello@resthetic.co.za">hello@resthetic.co.za</a></li>
+            <li><a href="tel:+27833884426">083 388 4426</a></li>
+            <li style="opacity:.85;">1787 Mogoai Cres, Munsieville,<br>Krugersdorp, 1775</li>
           </ul>
         </div>
       </div>

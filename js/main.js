@@ -36,17 +36,70 @@ document.addEventListener('DOMContentLoaded', () => {
     revealEls.forEach((el) => el.classList.add('is-visible'));
   }
 
-  /* Contact form (front-end only — no backend wired up yet) */
+  /* Contact form — submits to the server, which sends the email via Resend */
   const form = document.querySelector('#contact-form');
   if (form) {
-    form.addEventListener('submit', (e) => {
+    const submitBtn = form.querySelector('button[type="submit"]');
+    const successEl = document.querySelector('.form-success');
+    const errorEl = document.querySelector('#contact-error');
+
+    form.addEventListener('submit', async (e) => {
       e.preventDefault();
-      const success = document.querySelector('.form-success');
-      if (success) {
-        success.classList.add('visible');
-        success.setAttribute('role', 'status');
+
+      if (errorEl) errorEl.style.display = 'none';
+      if (successEl) successEl.classList.remove('visible');
+
+      const payload = {
+        name: form.querySelector('#name')?.value.trim(),
+        email: form.querySelector('#email')?.value.trim(),
+        phone: form.querySelector('#phone')?.value.trim(),
+        message: form.querySelector('#message')?.value.trim(),
+        // Honeypot — real visitors never see or fill this in.
+        company: form.querySelector('#company')?.value,
+      };
+
+      if (!payload.name || !payload.email || !payload.message) {
+        if (errorEl) {
+          errorEl.textContent = 'Please fill in your name, email, and message.';
+          errorEl.style.display = 'block';
+        }
+        return;
       }
-      form.reset();
+
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Sending…';
+      }
+
+      try {
+        const res = await fetch('/api/contact', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload),
+        });
+
+        if (!res.ok) {
+          const data = await res.json().catch(() => ({}));
+          throw new Error(data.error || 'Could not send your message.');
+        }
+
+        if (successEl) {
+          successEl.classList.add('visible');
+          successEl.setAttribute('role', 'status');
+        }
+        form.reset();
+      } catch (err) {
+        console.error(err);
+        if (errorEl) {
+          errorEl.textContent = err.message || 'Something went wrong sending your message. Please try again, or reach out via WhatsApp instead.';
+          errorEl.style.display = 'block';
+        }
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Send message';
+        }
+      }
     });
   }
 

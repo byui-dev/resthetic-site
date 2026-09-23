@@ -865,6 +865,34 @@ button { font-family: inherit; cursor: pointer; }
 }
 .footer-bottom a.credit-link:hover { color: var(--cream); }
 
+/* ---------- WhatsApp contact CTA ---------- */
+.whatsapp-cta { margin-top: var(--space-3); }
+.whatsapp-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.7rem 1.15rem;
+  border: var(--border-hairline);
+  border-radius: 999px;
+  background: var(--cream-soft);
+  font-size: 0.9rem;
+  color: var(--teal-ink);
+  transition: background 0.25s ease, border-color 0.25s ease;
+}
+.whatsapp-link:hover { background: var(--cream-deep); border-color: var(--brass); }
+.whatsapp-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #25D366;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  flex-shrink: 0;
+}
+.whatsapp-icon svg { width: 18px; height: 18px; }
+
 /* ---------- Reveal-on-scroll ---------- */
 .reveal {
   opacity: 0;
