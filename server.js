@@ -77,7 +77,7 @@ app.post('/api/create-payment', (req, res) => {
       m_payment_id: orderId,
       amount,
       item_name: `${product.name} x${quantity}`,
-      item_description: `${product.category} — ${zone.label}`,
+      item_description: `Resthetic Home Decor - ${product.category}`,
       custom_str1: customer.email,
       custom_str2: productId,
       custom_str3: zoneKey,
@@ -108,8 +108,10 @@ app.post('/api/payfast-notify', async (req, res) => {
     const receivedSignature = received.signature;
     delete received.signature;
 
-    const passphrase = process.env.PAYFAST_PASSPHRASE || '';
-    const expectedSignature = payfast.generateSignature(received, passphrase);
+    const passphrase = (process.env.PAYFAST_PASSPHRASE || '').trim();
+    // PayFast signs its callbacks with every field in the order received,
+    // blank ones included — unlike payment requests, which skip blanks.
+    const expectedSignature = payfast.generateSignature(received, passphrase, { includeEmpty: true });
 
     if (receivedSignature !== expectedSignature) {
       console.warn('PayFast ITN: signature mismatch, ignoring.', { orderId: received.m_payment_id });

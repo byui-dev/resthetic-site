@@ -231,6 +231,28 @@ Render, this isn't an issue — Render gives you a public URL automatically.
 **Going live:** once you've tested successfully, set `PAYFAST_MODE=live`
 in Render's environment variables. No code changes needed elsewhere.
 
+### If PayFast shows "Generated signature does not match submitted signature"
+
+PayFast recomputes the signature from the fields it receives, so any
+difference between what the server signed and what the browser posts causes
+this error. `lib/payfast.js` guards against the usual causes:
+
+- **Encoding:** values are encoded like PHP's `urlencode()` (so `( ) ! * ~`
+  are escaped). `encodeURIComponent` alone is not enough.
+- **Line breaks:** a browser turns `\n` into `\r\n` when it posts a form, so
+  every value is collapsed to a single line before signing and submitting
+  (an address typed on several lines becomes "Street, Suburb, 2790").
+- **Field order:** fields are sorted into PayFast's documented order
+  (`custom_int` before `custom_str`) before signing and posting.
+- **Blank fields:** blanks are removed entirely for payment requests, but
+  *included* when verifying PayFast's own confirmation callback (ITN).
+- **Passphrase:** `PAYFAST_PASSPHRASE` in Render must exactly match the one in
+  the PayFast dashboard (Settings > Integration), or both be empty. Stray
+  spaces are trimmed automatically.
+
+To debug a new case, open DevTools > Network, click the `process` request,
+and read Payload > "view source" to see exactly what was posted.
+
 ### Adding order fulfilment
 
 Right now, a confirmed payment just gets appended to `orders.log` and
